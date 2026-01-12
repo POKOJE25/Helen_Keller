@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>deafblindness</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- LOADING OVERLAY -->
+  <div id="loader" class="loader" aria-live="polite" aria-busy="true">
+    <div class="loader__inner">
+      <div class="loader__grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="loader__text" id="loaderText">LOADING</div>
+    </div>
+  </div>
+
+  <!-- MIC GATE -->
+  <div id="micGate" class="mic-gate" aria-label="Microphone permission">
+    <div class="mic-gate__inner">
+      <div class="mic-gate__title">DEAFBLINDNESS</div>
+      <div class="mic-gate__text">
+        Enable your microphone so the vibration field can react to sound.
+      </div>
+      <div class="mic-gate__actions">
+        <button id="micEnableBtn" class="mic-gate__btn" type="button">ENABLE MICROPHONE</button>
+        <button id="micSkipBtn" class="mic-gate__btn mic-gate__btn--ghost" type="button">CONTINUE WITHOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- p5 background -->
+  <div id="sketchWrap" class="sketch-wrap" aria-hidden="true"></div>
+
+  <!-- WHITE CURTAIN (slides from bottom and stays) -->
+  <div id="theoryCurtain" class="theory-curtain" aria-hidden="true"></div>
+
+  <!-- Topbar -->
+  <header class="topbar" aria-label="Site header">
+    <div class="topbar__inner">
+      <a href="#top" id="siteTitle" class="topbar__title">deafblindness</a>
+
+      <a class="topbar__about" href="#theorySection" id="topbarAbout">
+        <span class="topbar__aboutLabel topbar__aboutLabel--dark">about me</span>
+        <span class="topbar__aboutLabel topbar__aboutLabel--light" aria-hidden="true">story of my life</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">Helen Keller</h1>
+      <p class="hero__subtitle" id="heroSubtitle">
+        A deafblind writer and advocate who turned silence into a kind of brilliance.
+        She learned to connect with the world through touch, determination, and an expansive inner vision.
+      </p>
+    </div>
+  </section>
+
+  <!-- SCROLL STORY -->
+  <main class="content" id="content">
+
+    <!-- bust dissolve zone -->
+    <section class="scroll-zone" id="dissolveZone" aria-hidden="true"></section>
+
+    <!-- SILENCE -->
+    <section class="silence-section" id="silenceSection" aria-label="Silence section">
+      <div class="silence-pin">
+        <div class="silence-stage">
+
+          <div class="silence-quote" id="silenceQuote1" aria-label="Silence quote 1">
+            <div class="quote-line quote-line--nowrap">
+              <span class="q-eiko">BEFORE WORDS,</span>
+              <span class="q-haas">THERE WAS</span>
+            </div>
+            <div class="quote-line quote-line--nowrap">
+              <span class="q-haas">ONLY CONFUSION</span>
+              <span class="q-eiko">AND RAGE.</span>
+            </div>
+          </div>
+
+          <div class="silence-quote" id="silenceQuote2" aria-label="Silence quote 2">
+            <div class="quote-line quote-line--nowrap">
+              <span class="q-haas">DARKNESS WAS NOT SILENCE.</span>
+            </div>
+            <div class="quote-line quote-line--nowrap">
+              <span class="q-eiko">IT WAS CHAOS.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAOS -->
+    <section class="chaos-section" id="chaosSection" aria-label="Chaos section">
+      <div class="chaos-pin" aria-hidden="true"></div>
+    </section>
+
+    <!-- WATER -->
+    <section class="water-section" id="waterSection" aria-label="Water section">
+      <div class="water-pin">
+        <div class="water-quote" id="waterQuote" aria-label="Water quote">
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-haas">ONE WORD SHATTERED</span>
+          </div>
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-eiko">THE SILENCE OF</span>
+          </div>
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-eiko">NOTHINGNESS.</span>
+            <span class="q-haas q-water">WATER.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gap before vibes -->
+    <section class="vibe-gap" aria-hidden="true"></section>
+
+    <!-- VIBRATION -->
+    <section class="vibe-section" id="vibeSection" aria-label="Vibration section">
+      <div class="vibe-pin">
+
+        <div class="vibe-intro" id="vibeIntro" aria-label="Vibration intro">
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-eiko">I DIDN’T</span><span class="q-haas">&nbsp;HEAR THE WORLD.</span>
+          </div>
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-haas">I READ IT IN</span><span class="q-eiko">&nbsp;VIBRATION</span>
+          </div>
+          <div class="quote-line quote-line--nowrap">
+            <span class="q-haas">AND</span><span class="q-eiko">&nbsp;PRESSURE.</span>
+          </div>
+        </div>
+
+        <div class="vibe-caption" id="vibeCaption" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- THEORY (WHITE) -->
+    <section class="theory-section" id="theorySection" aria-label="Theory section">
+      <div class="theory-wrap">
+
+        <!-- BLOCK 1 — HL (one clean block, max ~5 words per row, font-mixed) -->
+        <h2 class="theory-hl theory-hl--1">
+          <span class="theory-hl__row">
+            <span class="t-sans">THE WORLD DID</span> <span class="t-serif">NOT</span> <span class="t-serif">REACH</span>
+          </span>
+          <span class="theory-hl__row">
+            <span class="t-serif">HER THROUGH</span> <span class="t-sans">SOUND OR SIGHT.</span>
+          </span>
+          <span class="theory-hl__row">
+            <span class="t-sans">IT ARRIVED</span> <span class="t-sans">AS </span><span class="t-sans">PRESSURE.</span>
+          </span>
+          <span class="theory-hl__row">
+            <span class="t-sans">AS RHYTHM,</span> <span class="t-sans">AS A</span><span class="t-sans">CONTINUOUS</span>
+          </span>
+          <span class="theory-hl__row">
+            <span class="t-sans">FIELD OF </span><span class="t-serif">VIBRATION</span> <span class="t-serif">MOVING</span>
+          </span>
+          <span class="theory-hl__row">
+             <span class="t-sans">THROUGH </span><span class="t-sans">SPACE AND BODY.</span>
+          </span>
+          <span class="theory-hl__row">
+            
+          </span>
+        </h2>
+
+        <!-- SUBHL 1 (LEFT aligned, like other text blocks) -->
+        <p class="theory-subhl theory-subhl--1">
+          THROUGH FLOORBOARDS, A DOOR SLAM, FOOTSTEPS, DISTANCE
+          —EVERYTHING BECAME A MOVING PATTERN SHE COULD READ.
+          NOT HEARING, NOT SEEING—YET STILL SENSING: PRESSURE,
+          RHYTHM, IMPACT. IN THAT TACTILE LANGUAGE, “NOISE” TURNED
+          INTO PULSES, AND PULSES TURNED INTO MEANING.
+        </p>
+
+        <!-- BODY 1 (NO first-line indent anywhere; narrower for fewer words/line) -->
+        <div class="theory-body theory-body--1">
+          <p>
+            Helen Keller did not inhabit an empty world. After losing sight and hearing in early
+            childhood, perception did not disappear — it reorganized. What others recognized
+            as sound arrived to her as vibration, timing, and physical force. The environment
+            became legible through touch extended into space.
+          </p>
+
+          <p>
+            Footsteps were not noise, but pulses traveling through the floor. A door closing was
+            not silence, but impact. Human presence announced itself through subtle shifts in air,
+            fabric, and proximity. The world communicated continuously, without words.
+          </p>
+
+          <p>
+            Over time, these sensations formed patterns. Keller learned to distinguish intensity,
+            rhythm, and repetition — the difference between approach and departure, calm and
+            disturbance. Vibrations ceased to be isolated events and became structures of
+            information. Her body functioned as an interpretive surface, translating movement
+            into awareness.
+          </p>
+
+          <p>
+            This sensory foundation prepared the ground for language. When Anne Sullivan
+            introduced manual signs into Keller’s hand, they did not arrive into a void. They
+            attached themselves to an already organized system of perception. Words did not
+            replace vibration — they anchored it, giving stable reference points to sensations
+            she already understood.
+          </p>
+        </div>
+
+        <div class="theory-block-gap" aria-hidden="true"></div>
+
+        <!-- BLOCK 2 (HL on 2 rows; SUBHL under it; body under subhl) -->
+        <div class="theory-block-2">
+
+          <h3 class="theory-hl theory-hl--2">
+            <span class="theory-hl__row">
+              <span class="t-sans">LANGUAGE ENTERED</span>
+            </span>
+            <span class="theory-hl__row">
+              <span class="t-sans">THROUGH</span> <span class="t-serif">THE</span> <span class="t-serif">HAND.</span>
+            </span>
+          </h3>
+
+          <p class="theory-subhl theory-subhl--2">
+            THE MOMENT OF LANGUAGE WAS NOT SUDDEN
+            UNDERSTANDING, BUT CONNECTION. WHEN WORDS
+            WERE TRACED INTO HER PALM, THEY DID NOT
+            DESCRIBE THE WORLD — THEY ATTACHED TO
+            SENSATIONS ALREADY KNOWN. MOVEMENT GAINED
+            REFERENCE. PRESSURE GAINED NAME. REPETITION
+            BECAME STRUCTURE.
+          </p>
+
+          <div class="theory-body theory-body--2">
+            <p>
+              Helen Keller learned spoken language through tactile sign language, reading
+              meaning from motion rather than sound. Anne Sullivan spelled words into her hand,
+              linking physical gestures to objects, actions, and relationships. The famous moment
+              at the water pump did not teach her water — it revealed that everything had a name.
+            </p>
+
+            <p>
+              Language, for Keller, was not abstract. It was embodied. Words functioned as
+              anchors, stabilizing a perceptual world already rich with rhythm, pressure, and
+              change. Speech became intelligible not through hearing, but through vibration felt in
+              the throat, jaw, and chest — allowing her to participate in spoken language without
+              ever perceiving sound itself.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" id="timelineSection" aria-label="Timeline section">
+      <div class="timeline-pin">
+        <div class="timeline" id="timeline" aria-label="Timeline">
+          <div class="timeline__stage">
+
+            <svg class="timeline__ellipse" viewBox="0 0 1000 360" aria-hidden="true">
+              <ellipse cx="500" cy="180" rx="460" ry="150"></ellipse>
+            </svg>
+
+            <div class="timeline__item t1">
+              <div class="timeline__line" aria-hidden="true"></div>
+              <div class="timeline__label">
+                <div class="timeline__years">1880–1887</div>
+                <div class="timeline__text">Early<br />Childhood<br />&amp; Loss of<br />Senses</div>
+              </div>
+            </div>
+
+            <div class="timeline__item t2">
+              <div class="timeline__line" aria-hidden="true"></div>
+              <div class="timeline__label">
+                <div class="timeline__years">1887–1900</div>
+                <div class="timeline__text">Breakthrough<br />with<br />Anne Sullivan</div>
+              </div>
+            </div>
+
+            <div class="timeline__item t3">
+              <div class="timeline__line" aria-hidden="true"></div>
+              <div class="timeline__label">
+                <div class="timeline__years">1900–1920</div>
+                <div class="timeline__text">Education<br />&amp; Writing</div>
+              </div>
+            </div>
+
+            <div class="timeline__item t4">
+              <div class="timeline__line" aria-hidden="true"></div>
+              <div class="timeline__label">
+                <div class="timeline__years">1920–1968</div>
+                <div class="timeline__text">Advocacy<br />&amp; Global<br />Influence</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFE PERIOD PANELS -->
+    <section class="periods-section" id="periodsSection" aria-label="Life periods">
+      <div class="periods">
+
+        <div class="period js-period" data-key="p1">
+          <div class="period__bar">
+            <div class="period__year">1880–1887</div>
+          </div>
+          <div class="period__content">
+            <div class="period__title">EARLY CHILDHOOD &amp; LOSS OF SENSES</div>
+            <div class="period__cols">
+              <p>
+                Born in 1880, Helen Keller developed typically during her first months of life.
+                At nineteen months, a severe illness left her both deaf and blind.
+              </p>
+              <p>
+                With the loss of sight and hearing, experience remained immediate and difficult to
+                structure. She later described these years as confusion rather than darkness or silence.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="period js-period" data-key="p2">
+          <div class="period__bar">
+            <div class="period__year">1887–1900</div>
+          </div>
+          <div class="period__content">
+            <div class="period__title">BREAKTHROUGH WITH ANNE SULLIVAN</div>
+            <div class="period__cols">
+              <p>
+                In 1887 Anne Sullivan arrived and communication began through tactile spelling into the hand.
+                Early lessons relied on repetition and consistent associations between gesture and object.
+              </p>
+              <p>
+                The water pump moment marked a shift from sensation to meaning: not a sound learned,
+                but the realization that everything could be named and held in language.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="period js-period" data-key="p3">
+          <div class="period__bar">
+            <div class="period__year">1900–1920</div>
+          </div>
+          <div class="period__content">
+            <div class="period__title">EDUCATION &amp; WRITING</div>
+            <div class="period__cols">
+              <p>
+                Keller pursued formal education and graduated from Radcliffe College, becoming the first deafblind
+                person to earn a Bachelor of Arts degree. Reading and writing were mediated through braille and assistance.
+              </p>
+              <p>
+                During this period she published widely, including <em>The Story of My Life</em> (1903), translating embodied
+                perception into structured thought and public discourse.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="period js-period" data-key="p4">
+          <div class="period__bar">
+            <div class="period__year">1920–1968</div>
+          </div>
+          <div class="period__content">
+            <div class="period__title">ADVOCACY &amp; GLOBAL INFLUENCE</div>
+            <div class="period__cols">
+              <p>
+                Keller became an international advocate for disability rights, education access, labor conditions,
+                and women’s suffrage. She lectured widely and shaped public understanding of disability.
+              </p>
+              <p>
+                Her work reframed deafblindness as a different mode of perception requiring access and accommodation,
+                influencing education policy, social attitudes, and cultural history.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOT / COLOPHON -->
+    <footer class="colophon" aria-label="Colophon">
+      TEXT BASED ON THE STORY OF MY LIFE BY HELEN KELLER AND<br />
+      HISTORICAL ACCOUNTS OF DEAFBLIND EDUCATION.
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/addons/p5.sound.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
